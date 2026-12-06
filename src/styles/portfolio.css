@@ -1,0 +1,157 @@
+/* ==========================================================================
+   Portfolio Section: Big Scroll Title, Tabs & Carousel
+   ========================================================================== */
+
+.big {
+  height: 260vh;
+  position: relative;
+  background: transparent;
+}
+
+.big .stick {
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+
+.big-surface {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: transparent;
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+  will-change: opacity;
+}
+
+.big h2 {
+  position: relative;
+  z-index: 1;
+  font-size: 22vw;
+  font-weight: 800;
+  white-space: nowrap;
+  will-change: transform;
+}
+
+#plist .title {
+  margin-bottom: 30px;
+}
+
+.tabs {
+  display: flex;
+  gap: 6px;
+  padding: 6px;
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.08);
+  max-width: 420px;
+  margin: 0 auto 40px;
+}
+
+.tabs button {
+  flex: 1;
+  padding: 14px;
+  border: 0;
+  border-radius: 12px;
+  background: none;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.25s, color 0.25s;
+}
+
+.tabs button.on {
+  background: var(--blue);
+  color: #fff;
+}
+
+.car {
+  position: relative;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.track {
+  display: flex;
+  gap: 22px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-x pan-y;
+  padding: 10px 4px 30px;
+  scrollbar-width: none;
+}
+
+.track::-webkit-scrollbar {
+  display: none;
+}
+
+.card {
+  flex: 0 0 min(320px, 80vw);
+  scroll-snap-align: start;
+  background: #fff;
+  border-radius: 18px;
+  padding: 12px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.09);
+  transition: transform 0.3s;
+}
+
+@media (hover: hover) {
+  .card:hover {
+    transform: translateY(-6px);
+  }
+}
+
+.thumb {
+  height: 190px;
+  border-radius: 12px;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  font-size: 44px;
+  font-weight: 800;
+  color: rgba(255, 255, 255, 0.9);
+  background: #0f172a;
+}
+
+.thumb-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 14%;
+  display: block;
+}
+
+.card h4 {
+  margin: 14px 6px 6px;
+  font-size: 17px;
+}
+
+.card p {
+  margin: 0 6px 8px;
+  font-size: 13px;
+  color: #555;
+  line-height: 1.6;
+}
+
+.arr {
+  position: absolute;
+  top: 45%;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 0;
+  background: var(--blue);
+  color: #fff;
+  font-size: 18px;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(47, 95, 224, 0.4);
+}
+
+.arr.l {
+  left: -14px;
+}
+
+.arr.r {
+  right: -14px;
+}

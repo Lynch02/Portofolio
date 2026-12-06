@@ -1,0 +1,243 @@
+/* ==========================================================================
+   Crest-style scroll gallery
+   ========================================================================== */
+
+.gallery-section {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: 1fr;
+  height: 360vh;
+  color: #2c2c2c;
+}
+
+.gallery-sticky {
+  grid-area: 1 / 1;
+  align-self: start;
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  height: 100vh;
+  height: 100dvh;
+  min-height: 520px;
+  overflow: hidden;
+  isolation: isolate;
+  background: transparent;
+}
+
+.gallery-heading-stick {
+  grid-area: 1 / 1;
+  align-self: start;
+  justify-self: start;
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  padding: clamp(72px, 12vh, 132px) 0 0 7vw;
+  pointer-events: none;
+  mix-blend-mode: difference;
+}
+
+.gallery-heading {
+  position: relative;
+  color: #ffffff;
+  pointer-events: none;
+}
+
+.gallery-heading>span {
+  display: block;
+  margin-bottom: 12px;
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+}
+
+.gallery-heading h2 {
+  color: #ffffff;
+  font-size: clamp(48px, 8vw, 104px);
+  font-weight: 800;
+  letter-spacing: -0.07em;
+  line-height: 0.95;
+}
+
+.gallery-heading p {
+  margin-top: 16px;
+  color: rgba(255, 255, 255, 0.78);
+  font-size: clamp(13px, 1.4vw, 16px);
+}
+
+.gallery-stream {
+  position: absolute;
+  inset: 0;
+  perspective: 1100px;
+}
+
+.gallery-column {
+  position: absolute;
+  top: 0;
+  display: flex;
+  width: clamp(190px, 25vw, 360px);
+  flex-direction: column;
+  gap: clamp(22px, 3vw, 42px);
+  will-change: transform;
+}
+
+.gallery-column[data-column="0"] {
+  left: 9%;
+}
+
+.gallery-column[data-column="1"] {
+  left: 38%;
+}
+
+.gallery-column[data-column="2"] {
+  left: 67%;
+}
+
+.gallery-photo {
+  position: relative;
+  flex: none;
+  overflow: hidden;
+  margin: 0;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  border-radius: 12px;
+  background: #171d29;
+  box-shadow: 0 18px 55px rgba(0, 0, 0, 0.38);
+  transform:
+    perspective(1000px) translate3d(0, var(--crest-lift, 0), 0) rotateX(var(--crest-tilt, 0deg)) scale(var(--crest-scale, 1));
+  transform-origin: center;
+  will-change: transform;
+}
+
+.gallery-photo-0 {
+  aspect-ratio: 0.82;
+}
+
+.gallery-photo-1 {
+  aspect-ratio: 1.12;
+}
+
+.gallery-photo-2 {
+  aspect-ratio: 0.94;
+}
+
+.gallery-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.gallery-photo figcaption {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  display: flex;
+  justify-content: space-between;
+  padding: 34px 14px 12px;
+  background: linear-gradient(transparent, rgba(2, 6, 15, 0.76));
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.gallery-photo figcaption span:last-child {
+  color: rgba(255, 255, 255, 0.72);
+  letter-spacing: 0.12em;
+}
+
+@media (max-width: 1024px) {
+  .gallery-heading {
+    top: 40px;
+  }
+}
+
+@media (max-width: 760px) {
+  .gallery-section {
+    height: 250vh;
+    height: 250svh;
+  }
+
+  .gallery-heading-stick {
+    padding: 32px 5vw 0;
+  }
+
+  .gallery-heading p {
+    max-width: 28ch;
+  }
+
+  .gallery-stream {
+    perspective: none;
+  }
+
+  .gallery-column {
+    width: 43vw;
+    gap: 16px;
+  }
+
+  .gallery-column[data-column="0"] {
+    left: 5%;
+  }
+
+  .gallery-column[data-column="1"] {
+    left: 52%;
+  }
+
+  .gallery-photo {
+    transform: none;
+    will-change: auto;
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.26);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gallery-section {
+    height: auto;
+    min-height: 100vh;
+  }
+
+  .gallery-sticky,
+  .gallery-heading-stick {
+    position: relative;
+    height: auto;
+    min-height: 100vh;
+    overflow: visible;
+  }
+
+  .gallery-stream {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    padding: 220px 7vw 90px;
+  }
+
+  .gallery-column,
+  .gallery-column[data-column="0"],
+  .gallery-column[data-column="1"],
+  .gallery-column[data-column="2"] {
+    position: static;
+    width: auto;
+    transform: none !important;
+  }
+
+  .gallery-photo {
+    transform: none;
+    will-change: auto;
+  }
+}
+
+@media (max-width: 760px) and (prefers-reduced-motion: reduce) {
+  .gallery-stream {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    padding: 200px 5vw 70px;
+  }
+}
+
+@media (max-width: 420px) and (prefers-reduced-motion: reduce) {
+  .gallery-stream {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

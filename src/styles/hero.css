@@ -1,0 +1,144 @@
+/* ==========================================================================
+   Hero Multi-Layer Parallax & 2-Step Scroll Choreography
+   ========================================================================== */
+
+.hero {
+  height: 225vh;
+  position: relative;
+}
+
+.stick {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+}
+
+.hero .stick {
+  background: var(--bg);
+}
+
+.layer {
+  position: absolute;
+  inset: 0;
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+}
+
+/* Layer 1: Cloudy Sky Background */
+.hero-sky {
+  width: 108%;
+  height: 118vh;
+  inset: -10vh -4% auto -4%;
+  object-fit: cover;
+  object-position: center top;
+  transform-origin: 50% 40%;
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* Layer 2: Welcome Title (in front of sky, behind mountain peaks) */
+.welcome {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  display: grid;
+  place-items: center;
+  padding-bottom: 24vh;
+  text-align: center;
+  font-size: clamp(38px, 7.6vw, 108px);
+  font-weight: 800;
+  line-height: 1.02;
+  letter-spacing: 0.02em;
+  color: rgba(244, 247, 251, 0.94);
+  text-shadow: 0 8px 32px rgba(2, 6, 15, 0.55);
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Layer 3: Cutout Mountain Peaks */
+.hero-mtn {
+  width: 110%;
+  height: 112vh;
+  inset: auto -5% -30vh -5%;
+  object-fit: cover;
+  object-position: center bottom;
+  transform-origin: 50% 70%;
+  z-index: 3;
+  pointer-events: none;
+}
+
+/* Atmospheric vignette & darkening layer */
+.shade {
+  background:
+    radial-gradient(circle at 50% 44%,
+      transparent 20%,
+      rgba(2, 6, 15, 0.25) 56%,
+      rgba(2, 6, 15, 0.78) 100%),
+    linear-gradient(to bottom,
+      rgba(2, 6, 15, 0.45) 0%,
+      transparent 22%,
+      transparent 76%,
+      rgba(2, 6, 15, 0.65) 100%);
+  opacity: 0.35;
+  z-index: 4;
+  pointer-events: none;
+}
+
+/* Layer 4: Person Silhouette + Raised Jagged Black Rocky Mound */
+.person-group {
+  inset: auto 0 -64vh 0;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  pointer-events: none;
+}
+
+.person-wrap {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  margin-bottom: -15.5vh;
+  z-index: 2;
+}
+
+.person-img {
+  height: clamp(270px, 42vh, 420px);
+  width: auto;
+  display: block;
+}
+
+.soil-mound {
+  position: relative;
+  z-index: 3;
+  width: 104%;
+  height: 22vh;
+  display: block;
+  flex-shrink: 0;
+  filter: drop-shadow(0 -14px 20px rgba(2, 6, 15, 0.96));
+}
+
+.mound-base {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  height: 64vh;
+  margin-top: -2px;
+  background: #02060f;
+  flex-shrink: 0;
+}
+
+/* Layer 5: Dark Blurred Foreground Forest Frame (blur pre-baked into WebP for smooth 60fps zoom) */
+.forest-shade {
+  width: calc(100% + 16px);
+  height: calc(100% + 16px);
+  inset: -8px;
+  object-fit: cover;
+  object-position: center bottom;
+  transform-origin: 50% 52%;
+  z-index: 6;
+  pointer-events: none;
+}

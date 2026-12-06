@@ -1,0 +1,146 @@
+/* ==========================================================================
+   Base Styles, Theme Variables & Shared Components
+   ========================================================================== */
+
+:root {
+  --bg: #02060f;
+  --ink: #f4f7fb;
+  --blue: #2f5fe0;
+  --paper: #f6f8fb;
+  --dark: #0b1220;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+html {
+  scroll-behavior: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+body {
+  font-family: Montserrat, Verdana, sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+body.light {
+  background: var(--paper);
+}
+
+html::-webkit-scrollbar,
+body::-webkit-scrollbar {
+  display: none;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 2px;
+}
+
+/* Section Surfaces & Layout */
+.topo-bg {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  height: 100lvh;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  transform: translateZ(0);
+}
+
+#home,
+.dark,
+.light-s,
+.big,
+footer {
+  position: relative;
+  z-index: 1;
+}
+
+.dark,
+.light-s,
+footer {
+  background: transparent;
+  overflow-x: clip;
+}
+
+.light-s {
+  color: #111;
+}
+
+section.pad {
+  padding: 120px 6vw;
+}
+
+.title {
+  font-size: clamp(34px, 5vw, 60px);
+  font-weight: 800;
+  text-align: center;
+  margin-bottom: 60px;
+}
+
+/* Shared Button */
+.btn {
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  padding: 12px 22px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--blue);
+  color: #fff;
+  font-weight: 700;
+  font-size: 14px;
+  cursor: pointer;
+  transition: transform 0.2s, filter 0.2s;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.1);
+}
+
+/* Toast Notification */
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 26px;
+  transform: translate(-50%, 24px);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  background: #111;
+  color: #fff;
+  padding: 12px 20px;
+  border-radius: 12px;
+  font-size: 14px;
+  transition: transform 0.35s ease, opacity 0.35s ease, visibility 0.35s ease;
+  z-index: 60;
+}
+
+.toast.show {
+  transform: translate(-50%, 0);
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}

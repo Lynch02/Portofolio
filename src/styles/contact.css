@@ -1,0 +1,521 @@
+/* ==========================================================================
+   Contact Section, Social Links, Comments & Footer
+   ========================================================================== */
+
+#contact {
+  padding: 24px 4vw 84px;
+  color: #111318;
+}
+
+#contact .title {
+  margin-bottom: 26px;
+  font-size: clamp(36px, 4vw, 44px);
+  line-height: 1.15;
+  text-transform: none;
+}
+
+.cg.contact-grid {
+  display: grid;
+  grid-template-columns: minmax(300px, 0.9fr) minmax(0, 1.65fr);
+  align-items: start;
+  gap: 20px;
+  max-width: 1014px;
+  margin: 0 auto;
+}
+
+.contact-sidebar,
+.contact-main {
+  min-width: 0;
+}
+
+#contact .box {
+  margin-bottom: 20px;
+  padding: 24px 26px;
+  border: 1px solid rgba(15, 23, 42, 0.05);
+  border-radius: 17px;
+  background: #fff;
+  box-shadow: 0 12px 32px rgba(15, 23, 42, 0.15);
+}
+
+#contact .box h3 {
+  margin-bottom: 0;
+  color: #17191f;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.contact-intro {
+  margin-bottom: 19px;
+}
+
+.contact-intro h3 {
+  margin-bottom: 6px !important;
+  color: #2f66ee !important;
+  font-size: 22px !important;
+}
+
+.contact-intro p {
+  color: #626671;
+  font-size: 10px;
+  line-height: 1.55;
+}
+
+.contact-field,
+.contact-message-field {
+  display: flex;
+  width: 100%;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 12px;
+  padding: 0 12px;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  background: #f4f4f6;
+  color: #777d88;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.contact-field {
+  min-height: 39px;
+  align-items: center;
+}
+
+.contact-field:focus-within,
+.contact-message-field:focus-within {
+  border-color: #2f66ee;
+  box-shadow: 0 0 0 1px #2f66ee;
+}
+
+.contact-field > i,
+.contact-message-field > i {
+  flex: 0 0 auto;
+  font-size: 12px;
+}
+
+.contact-field input,
+.contact-message-field textarea {
+  min-width: 0;
+  width: 100%;
+  margin: 0;
+  padding: 10px 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: #17191f;
+  font-size: 10px;
+}
+
+.contact-field input::placeholder,
+.contact-message-field textarea::placeholder,
+.comment-form-card input::placeholder,
+.comment-form-card textarea::placeholder {
+  color: #747782;
+  opacity: 1;
+}
+
+.contact-message-field {
+  min-height: 92px;
+  padding-top: 11px;
+}
+
+.contact-message-field textarea {
+  min-height: 68px;
+  padding: 0;
+  resize: vertical;
+}
+
+.contact-submit {
+  display: flex;
+  width: 100%;
+  min-height: 38px;
+  justify-content: center;
+  border-radius: 9px;
+  font-size: 11px;
+}
+
+.contact-submit i {
+  font-size: 12px;
+}
+
+.contact-card-heading {
+  display: flex;
+  min-height: 48px;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 19px;
+  border-bottom: 1px solid #e1e3e8;
+}
+
+.contact-card-heading h3 {
+  font-size: 14px !important;
+}
+
+.contact-heading-icon {
+  display: grid;
+  width: 30px;
+  height: 30px;
+  flex: 0 0 30px;
+  place-items: center;
+  border-radius: 9px;
+  background: #edf4ff;
+  color: #2867ef;
+  font-size: 14px;
+}
+
+.comment-form-card > input,
+.comment-form-card > textarea {
+  display: block;
+  width: 100%;
+  margin: 6px 0 14px;
+  padding: 11px 12px;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  outline: none;
+  background: #f4f4f6;
+  color: #17191f;
+  font-size: 10px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.comment-form-card > input {
+  min-height: 37px;
+}
+
+.comment-form-card > textarea {
+  min-height: 80px;
+  resize: vertical;
+}
+
+.comment-form-card > input:focus,
+.comment-form-card > textarea:focus {
+  border-color: #2f66ee;
+  box-shadow: 0 0 0 1px #2f66ee;
+}
+
+.form-label {
+  display: block;
+  margin: 0;
+  color: #30323a;
+  font-size: 9px;
+  font-weight: 600;
+}
+
+.photo-upload {
+  position: relative;
+  display: flex;
+  min-height: 36px;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border: 1px dashed #cfd2da;
+  border-radius: 8px;
+  background: #f7f7f8;
+  color: #272a32;
+  cursor: pointer;
+}
+
+.photo-upload:focus-within {
+  outline: 2px solid #2f66ee;
+  outline-offset: 2px;
+}
+
+.photo-upload > span {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  overflow: hidden;
+  padding: 0 12px;
+  font-size: 10px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.photo-upload > span i {
+  flex: 0 0 auto;
+  font-size: 12px;
+}
+
+.photo-upload input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.upload-hint {
+  display: block;
+  margin: 5px 0 14px;
+  color: #6f737c;
+  font-size: 8px;
+  text-align: center;
+}
+
+.findme-card > h3 {
+  margin-bottom: 9px !important;
+}
+
+.social-list {
+  margin-bottom: 12px;
+}
+
+.social-link {
+  display: flex;
+  min-height: 45px;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 2px;
+  border-bottom: 1px solid #e6e7eb;
+  color: #17191f;
+  transition: background 0.2s ease;
+}
+
+.social-link:hover {
+  background: #f8f9fb;
+}
+
+.social-icon {
+  display: block;
+  width: 28px;
+  height: 28px;
+  flex: 0 0 28px;
+  border-radius: 7px;
+  object-fit: cover;
+}
+
+.social-icon-fallback {
+  display: grid;
+  place-items: center;
+  background: #edf4ff;
+  color: #2867ef;
+}
+
+.social-copy {
+  display: block;
+  min-width: 0;
+  flex: 1;
+}
+
+.social-copy b,
+.social-copy small {
+  display: block;
+}
+
+.social-copy b {
+  font-size: 10px;
+  line-height: 1.35;
+}
+
+.social-copy small {
+  margin-top: 2px;
+  color: #737782;
+  font-size: 8px;
+  line-height: 1.3;
+}
+
+.social-external {
+  color: #9aa0aa;
+  font-size: 9px;
+}
+
+.findme-photo {
+  display: block;
+  width: 100%;
+  height: 290px;
+  border-radius: 10px;
+  background: #f1f3f6;
+  object-fit: cover;
+  object-position: center 40%;
+}
+
+.comments-card {
+  min-height: 330px;
+}
+
+.comments-card .contact-card-heading {
+  margin-bottom: 5px;
+}
+
+.comment-count {
+  color: #2f66ee;
+}
+
+.comment-empty {
+  padding: 34px 0;
+  color: #747782;
+  font-size: 11px;
+}
+
+.comment-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 11px 0;
+  border-bottom: 1px solid #e6e7eb;
+}
+
+.comment-avatar {
+  display: grid;
+  width: 25px;
+  height: 25px;
+  flex: 0 0 25px;
+  overflow: hidden;
+  place-items: center;
+  border-radius: 50%;
+  background: #f0f1f4;
+  color: #777d88;
+  font-size: 14px;
+}
+
+.comment-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.comment-body {
+  min-width: 0;
+  flex: 1;
+  color: #343740;
+  font-size: 10px;
+}
+
+.comment-body b {
+  display: block;
+  color: #24262d;
+  font-size: 10px;
+}
+
+.comment-body p {
+  margin-top: 3px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.comment-row time {
+  flex: 0 0 auto;
+  color: #777d88;
+  font-size: 8px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  clip-path: inset(50%);
+}
+
+footer {
+  padding: 40px;
+  background: transparent;
+  color: #667;
+  font-size: 13px;
+  text-align: center;
+}
+
+@media (max-width: 760px) {
+  #contact {
+    padding: 64px 5vw;
+  }
+
+  .cg.contact-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .contact-intro p,
+  .comment-empty {
+    font-size: 13px;
+  }
+
+  .contact-field {
+    min-height: 46px;
+  }
+
+  .contact-field input,
+  .contact-message-field textarea,
+  .comment-form-card > input,
+  .comment-form-card > textarea {
+    font-size: 16px;
+  }
+
+  .contact-field > i,
+  .contact-message-field > i {
+    font-size: 15px;
+  }
+
+  .form-label {
+    font-size: 12px;
+  }
+
+  .photo-upload {
+    min-height: 44px;
+  }
+
+  .photo-upload > span {
+    font-size: 13px;
+  }
+
+  .upload-hint {
+    font-size: 11px;
+  }
+
+  .contact-submit {
+    min-height: 44px;
+    font-size: 14px;
+  }
+
+  .social-link {
+    min-height: 52px;
+  }
+
+  .social-icon {
+    width: 34px;
+    height: 34px;
+    flex-basis: 34px;
+  }
+
+  .social-copy b {
+    font-size: 14px;
+  }
+
+  .social-copy small {
+    font-size: 12px;
+  }
+
+  .social-external {
+    font-size: 12px;
+  }
+
+  .comment-avatar {
+    width: 32px;
+    height: 32px;
+    flex-basis: 32px;
+    font-size: 16px;
+  }
+
+  .comment-body,
+  .comment-body b {
+    font-size: 13px;
+  }
+
+  .comment-row time {
+    font-size: 11px;
+  }
+}
+
+@media (max-width: 480px) {
+  #contact .box {
+    padding: 20px;
+  }
+
+  .findme-photo {
+    height: 200px;
+  }
+}
